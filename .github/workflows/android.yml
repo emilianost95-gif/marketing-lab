@@ -1,0 +1,57 @@
+name: Android APK
+
+# Compila la app Android en los servidores de GitHub (no necesitás Android Studio).
+# - En cada push a main: el APK queda en la pestaña Actions → este workflow → "Artifacts".
+# - Si creás un tag vX.Y.Z (git tag v1.0.0 && git push --tags): además se publica en "Releases".
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Build web + sincronizar con Android
+        run: npm run build && npx cap sync android
+
+      - name: Compilar APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Renombrar APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk MarketingLab.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MarketingLab-apk
+          path: MarketingLab.apk
+
+      - name: Publicar en Releases (solo tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: MarketingLab.apk
