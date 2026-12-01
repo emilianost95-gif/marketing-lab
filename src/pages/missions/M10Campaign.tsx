@@ -7,7 +7,7 @@ import { Button } from '../../components/ui/Button';
 import { useProgress, type CompletionOutcome } from '../../context/ProgressContext';
 import { useDraft } from '../../hooks/useDraft';
 import { simulateCampaign, type CampaignConfig, type CampaignResult } from '../../services/simulation/campaign';
-import { LUCA_PIZZA } from '../../data/business';
+import { NAMFRI } from '../../data/business';
 import { clp, dec } from '../../utils/format';
 
 const STEPS = ['Planificar campaña', 'Informe'];
@@ -23,7 +23,7 @@ export default function M10Campaign() {
   const launch = () => {
     setRunning(true);
     window.setTimeout(() => {
-      const result = simulateCampaign(cfg, LUCA_PIZZA, state.missions.m10?.attempts ?? 0);
+      const result = simulateCampaign(cfg, NAMFRI, state.missions.m10?.attempts ?? 0);
       const outcome = completeMission('m10', result.score, { roas: result.roas, orders: result.orders, revenue: result.revenue });
       setRes({ result, outcome });
       setRunning(false);
@@ -42,7 +42,7 @@ export default function M10Campaign() {
     return (
       <MissionShell id="m10" steps={STEPS} step={1}>
         <MissionComplete id="m10" score={r.score} outcome={res.outcome} breakdown={breakdown} onRetry={() => setRes(null)}>
-          <CampaignReport result={r} business={LUCA_PIZZA} />
+          <CampaignReport result={r} business={NAMFRI} />
         </MissionComplete>
       </MissionShell>
     );
@@ -51,9 +51,9 @@ export default function M10Campaign() {
   return (
     <MissionShell id="m10" steps={STEPS} step={0}>
       <p className="mb-5 text-ink-300">
-        La misión final. Diseñá una campaña completa de 14 días para Luca Pizza con hasta {clp(LUCA_PIZZA.budget)}. Todo lo que aprendiste cuenta: cada pieza suma o resta por sí sola, y además <strong className="text-ink-100">las piezas tienen que encajar entre sí</strong>.
+        La misión final. Diseñá una campaña completa de 14 días para Ñamfri Burgers con hasta {clp(NAMFRI.budget)}. Todo lo que aprendiste cuenta: cada pieza suma o resta por sí sola, y además <strong className="text-ink-100">las piezas tienen que encajar entre sí</strong>.
       </p>
-      <CampaignBuilder cfg={cfg} onChange={setCfg} business={LUCA_PIZZA} />
+      <CampaignBuilder cfg={cfg} onChange={setCfg} business={NAMFRI} />
       <div className="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] z-20 mt-5 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-ink-900/95 p-3 backdrop-blur lg:bottom-4">
         <p className="text-sm text-ink-400">{ready ? `Listo para lanzar con ${clp(cfg.budget)}.` : 'Completá todas las decisiones y el copy.'}</p>
         <Button disabled={!ready || running} onClick={launch}>

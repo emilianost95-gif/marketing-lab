@@ -21,7 +21,7 @@ export const CAMP_FIELDS: Record<CampField, { title: string; hint: string; optio
     title: 'Objetivo', hint: '¿Qué tiene que pasar para que la campaña sea un éxito?',
     options: [
       { id: 'orders', label: 'Aumentar pedidos directos', detail: 'Web + WhatsApp, medido con código', conv: 1.15, note: 'Un objetivo medible y alineado con el problema real (conversión) enfoca todas las demás decisiones.' },
-      { id: 'awareness', label: 'Que más gente nos conozca', reach: 1.3, ctr: 0.8, conv: 0.65, note: 'Luca ya tiene visibilidad: este objetivo optimiza lo que no falta y deja la conversión igual.' },
+      { id: 'awareness', label: 'Que más gente nos conozca', reach: 1.3, ctr: 0.8, conv: 0.65, note: 'Ñamfri ya tiene visibilidad: este objetivo optimiza lo que no falta y deja la conversión igual.' },
       { id: 'followers', label: 'Ganar seguidores', reach: 1.15, ctr: 0.75, conv: 0.5, note: 'Los seguidores no son pedidos. Es una métrica intermedia que rara vez paga la campaña.' },
       { id: 'retention', label: 'Que los clientes vuelvan', reach: 0.6, conv: 1.35, note: 'Reactivar clientes es barato y efectivo, pero el techo de volumen es la base existente.' },
     ],
@@ -31,7 +31,7 @@ export const CAMP_FIELDS: Record<CampField, { title: string; hint: string; optio
     options: [
       { id: 'families', label: 'Familias (Carlos)', ctr: 1.0, conv: 1.15, ticket: 1.35, note: 'Ticket alto y decisión rápida el fin de semana: gran valor por pedido.' },
       { id: 'students', label: 'Estudiantes (Martina)', ctr: 1.25, conv: 0.85, ticket: 0.8, note: 'Mucha interacción y frecuencia, pero ticket bajo y alta sensibilidad a precio.' },
-      { id: 'foodies', label: 'Amantes de la calidad (Sofía)', ctr: 1.05, conv: 1.1, ticket: 1.1, note: 'Encaja perfecto con la masa madre, pero es un segmento más chico.' },
+      { id: 'foodies', label: 'Amantes de la calidad (Sofía)', ctr: 1.05, conv: 1.1, ticket: 1.1, note: 'Encaja perfecto con la carne molida en el día, pero es un segmento más chico.' },
       { id: 'everyone', label: 'Todo el mundo', reach: 1.2, ctr: 0.75, conv: 0.75, note: 'Más alcance teórico, mensaje tibio: nadie se siente aludido.' },
       { id: 'past', label: 'Clientes anteriores', reach: 0.35, ctr: 1.8, conv: 1.7, ticket: 1.05, note: 'Ya confían en la marca: convierten mucho, pero son pocos.' },
     ],
@@ -39,18 +39,18 @@ export const CAMP_FIELDS: Record<CampField, { title: string; hint: string; optio
   valueProp: {
     title: 'Propuesta de valor', hint: 'La razón para elegirte',
     options: [
-      { id: 'quality-speed', label: 'Masa madre 48 h + en tu puerta en 35 min', ctr: 1.1, conv: 1.2, note: 'Específica, verificable y difícil de copiar para una cadena.' },
+      { id: 'quality-speed', label: 'Carne molida hoy + en tu puerta en 35 min', ctr: 1.1, conv: 1.2, note: 'Específica, verificable y difícil de copiar para una cadena.' },
       { id: 'cheap', label: 'La más barata del centro', ctr: 1.1, conv: 1.0, ticket: 0.85, note: 'Contradice el diferencial de calidad y empuja el ticket hacia abajo.' },
-      { id: 'generic', label: 'La mejor pizza de la ciudad', ctr: 0.85, conv: 0.85, note: 'Genérica: la dice cualquier pizzería, no da razones para cambiar.' },
+      { id: 'generic', label: 'La mejor burger de la ciudad', ctr: 0.85, conv: 0.85, note: 'Genérica: la dice cualquier hamburguesería, no da razones para cambiar.' },
     ],
   },
   offer: {
     title: 'Oferta', hint: 'El empujón para actuar ahora',
     options: [
-      { id: 'drink', label: 'Bebida 1,5 L gratis con familiar (vie–sáb)', ctr: 1.15, conv: 1.2, ticket: 1.05, note: 'Suma valor percibido sin tocar el precio y empuja la pizza de mayor ticket.' },
-      { id: '2x1', label: '2x1 en todas las pizzas', ctr: 1.35, conv: 1.4, ticket: 0.55, note: 'Explota los pedidos pero el ingreso por pedido cae casi a la mitad y atrae cazadores de promo.' },
+      { id: 'drink', label: 'Bebida 1,5 L gratis con Combo Familiar (vie–sáb)', ctr: 1.15, conv: 1.2, ticket: 1.05, note: 'Suma valor percibido sin tocar el precio y empuja el combo de mayor ticket.' },
+      { id: '2x1', label: '2x1 en todas las burgers', ctr: 1.35, conv: 1.4, ticket: 0.55, note: 'Explota los pedidos pero el ingreso por pedido cae casi a la mitad y atrae cazadores de promo.' },
       { id: 'discount20', label: '20% de descuento en todo', ctr: 1.2, conv: 1.25, ticket: 0.8, note: 'Efectivo pero caro: el descuento sale directo del margen.' },
-      { id: 'club', label: 'Club Luca: la 6ª pizza gratis', ctr: 1.0, conv: 1.1, ticket: 1.0, note: 'Excelente para recompra; como gancho de primera compra es débil.' },
+      { id: 'club', label: 'Club Ñamfri: la 6ª burger gratis', ctr: 1.0, conv: 1.1, ticket: 1.0, note: 'Excelente para recompra; como gancho de primera compra es débil.' },
       { id: 'none', label: 'Sin oferta', ctr: 0.9, conv: 0.9, note: 'Protege margen, pero sin urgencia muchos lo dejan "para otro día".' },
     ],
   },
@@ -59,7 +59,7 @@ export const CAMP_FIELDS: Record<CampField, { title: string; hint: string; optio
     options: [
       { id: 'meta', label: 'Meta Ads (Instagram + Facebook)', note: 'Buena segmentación local y formato visual ideal para comida.' },
       { id: 'tiktok', label: 'TikTok Ads', note: 'Alcance barato entre jóvenes; intención de compra más baja.' },
-      { id: 'google', label: 'Google (búsqueda local)', note: 'Captura a quien ya busca "pizza cerca": alta intención, poco volumen.' },
+      { id: 'google', label: 'Google (búsqueda local)', note: 'Captura a quien ya busca "hamburguesa cerca": alta intención, poco volumen.' },
       { id: 'influencer', label: 'Influencer local', note: 'Prueba social potente pero difícil de medir y de resultado variable.' },
       { id: 'broadcast', label: 'Difusión WhatsApp a la base propia', note: 'Casi gratis y muy efectivo con clientes anteriores; nulo para captar nuevos.' },
     ],
@@ -67,7 +67,7 @@ export const CAMP_FIELDS: Record<CampField, { title: string; hint: string; optio
   creative: {
     title: 'Creatividad', hint: 'Qué se ve',
     options: [
-      { id: 'reel', label: 'Reel del horno de piedra', ctr: 1.3, conv: 1.05, note: 'El producto en movimiento frena el scroll y demuestra el diferencial.' },
+      { id: 'reel', label: 'Reel de la plancha', ctr: 1.3, conv: 1.05, note: 'El producto en movimiento frena el scroll y demuestra el diferencial.' },
       { id: 'ugc', label: 'Reseña de cliente real', ctr: 1.15, conv: 1.15, note: 'La prueba social baja la desconfianza de quien nunca probó.' },
       { id: 'offer', label: 'Placa con oferta y precio', ctr: 1.05, conv: 1.15, note: 'Clara para comprar, poco atractiva para frenar el scroll.' },
       { id: 'meme', label: 'Meme con audio viral', reach: 1.25, ctr: 1.1, conv: 0.65, note: 'Gran alcance, pero el producto y la oferta quedan en segundo plano.' },
@@ -93,7 +93,7 @@ export const CAMP_FIELDS: Record<CampField, { title: string; hint: string; optio
 };
 
 export const CONVERSION_TACTICS: CampOption[] = [
-  { id: 'fast-reply', label: 'Respuesta en menos de 3 min (respuestas rápidas + turno dedicado)', conv: 1.3, note: 'Ataca la fuga principal de Luca: el contacto que se enfría esperando.' },
+  { id: 'fast-reply', label: 'Respuesta en menos de 3 min (respuestas rápidas + turno dedicado)', conv: 1.3, note: 'Ataca la fuga principal de Ñamfri: el contacto que se enfría esperando.' },
   { id: 'tracking', label: 'Código de campaña ("VIERNES") para medir', conv: 1.0, note: 'No vende más por sí solo, pero te permite saber qué funcionó.' },
   { id: 'upsell', label: 'Upsell: sugerir postre o 2ª bebida', ticket: 1.08, note: 'Sube el ticket promedio sin costo de adquisición.' },
   { id: 'urgency', label: 'Urgencia real: "solo este viernes"', conv: 1.1, note: 'Reduce la postergación, siempre que sea verdad.' },
@@ -168,7 +168,7 @@ export function simulateCampaign(cfg: CampaignConfig, business: Business, attemp
   // ── Coherencia entre piezas ──
   const coherence: Impact[] = [];
   const coh = (cond: boolean, effect: number, label: string, note: string) => { if (cond) coherence.push({ label, decision: 'Coherencia', effect, note, kind: 'coherence' }); };
-  coh(audienceId === 'families' && c.offer === 'drink', 0.12, 'Familias + bebida con familiar', 'La oferta está pensada para el tamaño de pedido de ese público.');
+  coh(audienceId === 'families' && c.offer === 'drink', 0.12, 'Familias + bebida con Combo Familiar', 'La oferta está pensada para el tamaño de pedido de ese público.');
   coh(audienceId === 'students' && (c.offer === '2x1' || c.offer === 'discount20'), 0.08, 'Estudiantes + promo de precio', 'Encaja con su sensibilidad a precio (aunque cuesta margen).');
   coh(c.valueProp === 'quality-speed' && c.offer === '2x1', -0.12, 'Premium + 2x1', 'Un mensaje de calidad con una oferta de liquidación confunde y abarata la marca.');
   coh(c.valueProp === 'cheap' && audienceId === 'foodies', -0.15, 'Precio bajo para amantes de la calidad', 'Le hablás de precio a quien busca calidad.');
@@ -176,7 +176,7 @@ export function simulateCampaign(cfg: CampaignConfig, business: Business, attemp
   coh(c.cta === 'whatsapp' && c.landing === 'ig-profile', -0.1, 'CTA dice WhatsApp, destino es el perfil', 'Promesa y destino no coinciden: fricción extra.');
   coh(channelId === 'broadcast' && audienceId !== 'past', -0.25, 'Difusión a quien no está en tu base', 'La difusión solo llega a tus contactos: no podés captar nuevos con ella.');
   coh(c.objective === 'retention' && audienceId === 'past', 0.12, 'Retención + clientes anteriores', 'Objetivo y público son lo mismo: máxima coherencia.');
-  coh(c.objective === 'orders' && tactics.some((t) => t.id === 'fast-reply'), 0.08, 'Pedidos + respuesta rápida', 'Atacás la fuga real de Luca en el mismo movimiento.');
+  coh(c.objective === 'orders' && tactics.some((t) => t.id === 'fast-reply'), 0.08, 'Pedidos + respuesta rápida', 'Atacás la fuga real de Ñamfri en el mismo movimiento.');
   coh(c.creative === 'meme' && c.valueProp === 'quality-speed', -0.06, 'Meme + propuesta premium', 'El tono humorístico diluye el mensaje de calidad.');
   const cohMult = coherence.reduce((a, x) => a * (1 + x.effect), 1);
 

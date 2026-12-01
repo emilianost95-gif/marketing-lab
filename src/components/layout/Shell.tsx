@@ -8,6 +8,7 @@ import { cx } from '../../utils/format';
 import { ProgressBar } from '../ui/Primitives';
 import { CoachDrawer } from '../coach/CoachDrawer';
 import { Toasts } from './Toasts';
+import { Welcome } from './Welcome';
 
 function LevelBlock() {
   const { level, state, streak, business } = useProgress();
@@ -64,7 +65,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <LabMark />
           <div>
             <p className="font-display text-[15px] font-semibold leading-none tracking-tight">Marketing Lab</p>
-            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-500">Caso: Luca Pizza</p>
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-500">Caso: Ñamfri Burgers</p>
           </div>
         </NavLink>
         <nav className="flex-1 space-y-0.5 overflow-y-auto">
@@ -139,6 +140,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
       <CoachDrawer />
       <Toasts />
+      <Welcome />
     </div>
   );
 }

@@ -17,9 +17,9 @@ export function levelFor(xp: number) {
 }
 
 export const MISSIONS: MissionMeta[] = [
-  { id: 'm01', number: '01', title: 'Conocer el negocio', subtitle: 'Diagnóstico inicial de Luca Pizza', concepts: ['Marketing fundamental'], maxXp: 300, minutes: 6, lessonIds: ['fundamentos'] },
+  { id: 'm01', number: '01', title: 'Conocer el negocio', subtitle: 'Diagnóstico inicial de Ñamfri Burgers', concepts: ['Marketing fundamental'], maxXp: 300, minutes: 6, lessonIds: ['fundamentos'] },
   { id: 'm02', number: '02', title: 'Buyer persona', subtitle: 'Elegí a quién hablarle primero', concepts: ['Cliente ideal', 'Segmentación'], maxXp: 350, minutes: 8, lessonIds: ['cliente-ideal', 'segmentacion'] },
-  { id: 'm03', number: '03', title: 'Propuesta de valor', subtitle: 'Por qué elegir Luca y no otra', concepts: ['Propuesta de valor', 'Branding'], maxXp: 400, minutes: 10, lessonIds: ['propuesta-valor', 'branding'] },
+  { id: 'm03', number: '03', title: 'Propuesta de valor', subtitle: 'Por qué elegir Ñamfri y no otra', concepts: ['Propuesta de valor', 'Branding'], maxXp: 400, minutes: 10, lessonIds: ['propuesta-valor', 'branding'] },
   { id: 'm04', number: '04', title: 'Copywriting', subtitle: 'Hook, beneficio, oferta, CTA', concepts: ['Copywriting'], maxXp: 400, minutes: 10, lessonIds: ['copywriting'] },
   { id: 'm05', number: '05', title: 'Instagram', subtitle: 'Simulador de publicación', concepts: ['Redes sociales'], maxXp: 450, minutes: 8, lessonIds: ['redes-sociales'] },
   { id: 'm06', number: '06', title: 'Publicidad', subtitle: 'Simulador de Meta Ads', concepts: ['Publicidad digital', 'ROI / ROAS'], maxXp: 500, minutes: 12, lessonIds: ['publicidad', 'roi-roas'] },

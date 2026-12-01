@@ -6,7 +6,7 @@ import { Card, EmptyState, Field, PageHeader, Pill } from '../components/ui/Prim
 import { Button } from '../components/ui/Button';
 import { useNavigate } from 'react-router-dom';
 import { clp, cx, dec, pct } from '../utils/format';
-import { LUCA_PIZZA } from '../data/business';
+import { NAMFRI } from '../data/business';
 
 const blank = (): Business => ({
   id: `biz-${Date.now().toString(36)}`, name: '', industry: '', product: '', avgTicket: 15_000,
@@ -29,7 +29,7 @@ export default function MyBusiness() {
       <PageHeader
         eyebrow="Modo empresa real"
         title="Mi negocio"
-        description="Cargá tu propio negocio y usá las mismas herramientas que practicaste con Luca Pizza: simulador de Instagram, Meta Ads, A/B tests y planificador de campañas."
+        description="Cargá tu propio negocio y usá las mismas herramientas que practicaste con Ñamfri Burgers: simulador de Instagram, Meta Ads, A/B tests y planificador de campañas."
         actions={!editing && <Button onClick={() => setEditing(blank())}><Plus className="size-4" /> Nuevo negocio</Button>}
       />
 
@@ -58,7 +58,7 @@ export default function MyBusiness() {
       )}
 
       <div className="grid gap-4 md:grid-cols-2">
-        <BizCard b={LUCA_PIZZA} active={business.id === LUCA_PIZZA.id} onActivate={() => setActiveBusiness(LUCA_PIZZA.id)} />
+        <BizCard b={NAMFRI} active={business.id === NAMFRI.id} onActivate={() => setActiveBusiness(NAMFRI.id)} />
         {list.map((b) => (
           <BizCard key={b.id} b={b} active={business.id === b.id} onActivate={() => setActiveBusiness(b.id)} onEdit={() => setEditing(b)} onDelete={() => deleteBusiness(b.id)} />
         ))}

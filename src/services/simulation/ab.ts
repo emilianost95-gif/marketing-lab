@@ -1,7 +1,7 @@
 import { hashString, mulberry32 } from '../../utils/random';
 
 export const AB_VARIANTS = {
-  A: { title: 'Pizza familiar + bebida gratis', angle: 'Oferta racional: más por el mismo precio' },
+  A: { title: 'Combo Familiar + bebida gratis', angle: 'Oferta racional: más por el mismo precio' },
   B: { title: 'Hoy no cocines. Nosotros nos encargamos.', angle: 'Beneficio emocional: te sacás un problema de encima' },
 } as const;
 

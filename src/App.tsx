@@ -8,7 +8,7 @@ import Missions from './pages/Missions';
 import Learn from './pages/Learn';
 import LessonPage from './pages/LessonPage';
 import Experiments from './pages/Experiments';
-import LucaPizza from './pages/LucaPizza';
+import NamfriBurgers from './pages/NamfriBurgers';
 import Analytics from './pages/Analytics';
 import Achievements from './pages/Achievements';
 import CoachPage from './pages/CoachPage';
@@ -52,7 +52,7 @@ export default function App() {
                 <Route path="/aprender" element={<Learn />} />
                 <Route path="/aprender/:id" element={<LessonPage />} />
                 <Route path="/experimentos" element={<Experiments />} />
-                <Route path="/luca-pizza" element={<LucaPizza />} />
+                <Route path="/namfri" element={<NamfriBurgers />} />
                 <Route path="/analytics" element={<Analytics />} />
                 <Route path="/logros" element={<Achievements />} />
                 <Route path="/coach" element={<CoachPage />} />

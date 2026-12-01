@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, KeyRound, Pizza } from 'lucide-react';
+import { ArrowLeft, ArrowRight, KeyRound, Sandwich } from 'lucide-react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { useProgress } from '../context/ProgressContext';
 import { LESSONS, lessonById } from '../data/lessons';
@@ -44,7 +44,7 @@ export default function LessonPage() {
         </Card>
 
         <Card className="border-cheese-400/15 p-5 sm:p-6">
-          <p className="label mb-3 flex items-center gap-2 text-cheese-400"><Pizza className="size-3.5" /> {lesson.example.title}</p>
+          <p className="label mb-3 flex items-center gap-2 text-cheese-400"><Sandwich className="size-3.5" /> {lesson.example.title}</p>
           <p className="text-[15px] leading-relaxed text-ink-200">{lesson.example.body}</p>
         </Card>
 

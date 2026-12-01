@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
-import { generateLucaAnalytics, summarize, weekly, type DayData } from '../../services/analytics';
+import { generateNamfriAnalytics, summarize, weekly, type DayData } from '../../services/analytics';
 import { BarChart, CHART, Legend, LineChart } from '../charts/Charts';
 import { Card, Segmented, Stat } from '../ui/Primitives';
 import { clp, compact, dec, num, pct } from '../../utils/format';
 
 export type Period = '7' | '30' | '90';
 
-const ALL = generateLucaAnalytics();
+const ALL = generateNamfriAnalytics();
 
 function bandsFor(days: DayData[], grouped: boolean) {
   const bands: { from: number; to: number; label: string; tone: 'cheese' | 'basil' }[] = [];
@@ -24,7 +24,7 @@ function bandsFor(days: DayData[], grouped: boolean) {
   return bands;
 }
 
-/** Dashboard de Luca Pizza con selector de período y comparación contra el período anterior. */
+/** Dashboard de Ñamfri Burgers con selector de período y comparación contra el período anterior. */
 export function AnalyticsDashboard({ period: controlled, onPeriod, compact: narrow }: { period?: Period; onPeriod?: (p: Period) => void; compact?: boolean }) {
   const [local, setLocal] = useState<Period>('90');
   const period = controlled ?? local;

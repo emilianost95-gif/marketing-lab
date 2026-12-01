@@ -20,11 +20,11 @@ function checks(c: Copy): Record<keyof Copy, Check[]> {
     hook: [
       { label: 'Corto: menos de 10 palabras', ok: words(h) > 0 && words(h) <= 10 },
       { label: 'Genera tensión: pregunta, contraste o momento', ok: /\?|¿|otra|hoy|viernes|cansad|no cocin|basta|aburrid|hambre/i.test(h) },
-      { label: 'No empieza hablando de la marca', ok: h.length > 0 && !/^(luca|somos|nosotros|en luca)/i.test(h) },
+      { label: 'No empieza hablando de la marca', ok: h.length > 0 && !/^(ñamfri|namfri|somos|nosotros|en ñamfri)/i.test(h) },
     ],
     benefit: [
       { label: 'Habla de lo que gana la persona', ok: /(tu|tus|vos|te |sin |disfrut|resolv|llega|caliente|comé|comer)/i.test(b) },
-      { label: 'Incluye una prueba concreta', ok: /(48|masa madre|horno|piedra|35|min|artesanal)/i.test(b) },
+      { label: 'Incluye una prueba concreta', ok: /(smash|molid|brioche|plancha|vacuno|casero|35|min|artesanal)/i.test(b) },
       { label: 'Evita adjetivos vacíos ("la mejor", "increíble")', ok: b.length > 0 && !/(la mejor|incre[ií]ble|la m[aá]s rica|espectacular)/i.test(b) },
     ],
     offer: [
@@ -42,15 +42,15 @@ function checks(c: Copy): Record<keyof Copy, Check[]> {
 
 const ALT: Copy = {
   hook: '¿Viernes y cero ganas de cocinar?',
-  benefit: 'Pizza de masa madre fermentada 48 h, horneada en piedra y en tu puerta en 35 minutos. Caliente, de verdad.',
-  offer: 'Solo este viernes: Familiar + bebida 1,5 L gratis.',
+  benefit: 'Smash de vacuno molido esta mañana, en pan brioche horneado en casa y en tu puerta en 35 minutos. Jugosa, de verdad.',
+  offer: 'Solo este viernes: Combo Familiar + bebida 1,5 L gratis.',
   cta: 'Pedila por WhatsApp: tocá el link y mandá "VIERNES".',
 };
 
 const PRINCIPLES = [
   { name: 'Hook de identificación', body: 'La pregunta nombra el momento exacto (viernes) y el dolor (no querer cocinar). Carlos se reconoce en 1 segundo.' },
-  { name: 'Beneficio > característica', body: '"Masa madre 48 h" es característica; "en tu puerta en 35 minutos, caliente" es lo que gana la persona. Van juntas: una da prueba, la otra da deseo.' },
-  { name: 'Especificidad', body: 'Números (48 h, 35 min, 1,5 L) son creíbles; "la mejor pizza" no.' },
+  { name: 'Beneficio > característica', body: '"Carne molida en el día" es característica; "en tu puerta en 35 minutos, jugosa" es lo que gana la persona. Van juntas: una da prueba, la otra da deseo.' },
+  { name: 'Especificidad', body: 'Datos concretos (molida hoy, 35 min, 1,5 L) son creíbles; "la mejor burger" no.' },
   { name: 'Urgencia real', body: '"Solo este viernes" reduce la postergación sin inventar escasez falsa.' },
   { name: 'CTA sin fricción + medible', body: 'Un verbo, un canal y una palabra clave ("VIERNES") que además permite medir cuántos pedidos vinieron de esta pieza.' },
 ];
@@ -102,15 +102,15 @@ export default function M04Copy() {
   }
 
   const parts: { key: keyof Copy; label: string; hint: string; placeholder: string; rows: number }[] = [
-    { key: 'hook', label: 'Hook', hint: 'Detiene el scroll', placeholder: '¿Otra pizza aburrida?', rows: 1 },
-    { key: 'benefit', label: 'Beneficio', hint: 'Qué gana la persona', placeholder: 'Masa madre 48 h, en tu puerta en 35 minutos…', rows: 3 },
-    { key: 'offer', label: 'Oferta', hint: 'Por qué ahora', placeholder: 'Este viernes: familiar + bebida…', rows: 2 },
+    { key: 'hook', label: 'Hook', hint: 'Detiene el scroll', placeholder: '¿Otra burger seca de cadena?', rows: 1 },
+    { key: 'benefit', label: 'Beneficio', hint: 'Qué gana la persona', placeholder: 'Smash de carne molida hoy, en tu puerta en 35 minutos…', rows: 3 },
+    { key: 'offer', label: 'Oferta', hint: 'Por qué ahora', placeholder: 'Este viernes: Combo Familiar + bebida…', rows: 2 },
     { key: 'cta', label: 'CTA', hint: 'Qué hacer exactamente', placeholder: 'Pedila ahora por WhatsApp.', rows: 1 },
   ];
 
   return (
     <MissionShell id="m04" steps={STEPS} step={0}>
-      <p className="mb-5 text-ink-300">Escribí un anuncio para Luca Pizza dirigido a familias, para publicar el viernes. Las casillas se validan mientras escribís: usalas como guía, no como receta.</p>
+      <p className="mb-5 text-ink-300">Escribí un anuncio para Ñamfri Burgers dirigido a familias, para publicar el viernes. Las casillas se validan mientras escribís: usalas como guía, no como receta.</p>
       <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
         <Card className="space-y-5 p-5 sm:p-6">
           {parts.map((p) => (
@@ -145,7 +145,7 @@ function PostPreview({ title, copy, highlight }: { title: string; copy: Copy; hi
       <div className={cx('overflow-hidden rounded-2xl border bg-ink-900', highlight ? 'border-basil-500/30' : 'border-white/10')}>
         <div className="flex items-center gap-2 px-3 py-2.5">
           <span className="size-7 rounded-full bg-gradient-to-br from-ember-500 to-cheese-400" />
-          <div><p className="text-xs font-semibold">lucapizza</p><p className="text-[10px] text-ink-500">Publicidad</p></div>
+          <div><p className="text-xs font-semibold">namfriburgers</p><p className="text-[10px] text-ink-500">Publicidad</p></div>
         </div>
         <div className="relative grid aspect-[4/3] place-items-center overflow-hidden bg-[radial-gradient(circle_at_50%_60%,#3a1a10,#0d0d10_70%)]">
           <div className="relative size-40 rounded-full border-[10px] border-[#c98a3e] bg-[radial-gradient(circle,#e8b04a_0%,#d9772e_55%,#b5461f_100%)] shadow-[0_20px_60px_-10px_rgb(255_90_54/0.5)]">
@@ -154,7 +154,7 @@ function PostPreview({ title, copy, highlight }: { title: string; copy: Copy; hi
           {copy.hook && <p className="absolute inset-x-4 top-4 text-center font-display text-lg font-bold leading-tight text-white drop-shadow">{copy.hook}</p>}
         </div>
         <div className="space-y-2 p-3.5 text-sm">
-          <p className="text-ink-200"><span className="font-semibold">lucapizza</span> {copy.benefit || <span className="text-ink-600">Beneficio…</span>}</p>
+          <p className="text-ink-200"><span className="font-semibold">namfriburgers</span> {copy.benefit || <span className="text-ink-600">Beneficio…</span>}</p>
           {copy.offer && <p className="font-medium text-cheese-400">{copy.offer}</p>}
           <div className="rounded-lg bg-white/[0.06] px-3 py-2 text-center text-xs font-semibold text-ink-100">{copy.cta || 'CTA…'}</div>
         </div>

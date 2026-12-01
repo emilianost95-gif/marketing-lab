@@ -53,7 +53,7 @@ export default function Experiments() {
       <PageHeader
         eyebrow="Laboratorio"
         title="Experimentos"
-        description="Simuladores libres, sin puntaje: probá combinaciones, compará resultados y aprendé qué mueve cada métrica. Funcionan con Luca Pizza o con tu propio negocio."
+        description="Simuladores libres, sin puntaje: probá combinaciones, compará resultados y aprendé qué mueve cada métrica. Funcionan con Ñamfri Burgers o con tu propio negocio."
         actions={businesses.length > 1 && (
           <select className="input w-auto" value={business.id} onChange={(e) => setActiveBusiness(e.target.value)} aria-label="Negocio activo">
             {businesses.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}

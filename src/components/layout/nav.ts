@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Bot, Building2, FlaskConical, Home, LayoutGrid, Pizza, Target, Trophy, type LucideIcon } from 'lucide-react';
+import { BarChart3, BookOpen, Bot, Building2, FlaskConical, Home, LayoutGrid, Sandwich, Target, Trophy, type LucideIcon } from 'lucide-react';
 
 export interface NavItem { to: string; label: string; icon: LucideIcon; end?: boolean }
 
@@ -7,7 +7,7 @@ export const NAV: NavItem[] = [
   { to: '/misiones', label: 'Misiones', icon: Target },
   { to: '/aprender', label: 'Aprender', icon: BookOpen },
   { to: '/experimentos', label: 'Experimentos', icon: FlaskConical },
-  { to: '/luca-pizza', label: 'Luca Pizza', icon: Pizza },
+  { to: '/namfri', label: 'Ñamfri Burgers', icon: Sandwich },
   { to: '/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/logros', label: 'Logros', icon: Trophy },
   { to: '/coach', label: 'Marketing Coach', icon: Bot },

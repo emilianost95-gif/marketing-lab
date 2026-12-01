@@ -7,7 +7,7 @@ import { Button } from '../../components/ui/Button';
 import { useProgress, type CompletionOutcome } from '../../context/ProgressContext';
 import { useDraft } from '../../hooks/useDraft';
 import { simulateInstagram, type IgChoices, type IgResult } from '../../services/simulation/instagram';
-import { LUCA_PIZZA, LUCA_PROFILE } from '../../data/business';
+import { NAMFRI, NAMFRI_PROFILE } from '../../data/business';
 
 const STEPS = ['Configurar publicación', 'Resultados'];
 
@@ -23,7 +23,7 @@ export default function M05Instagram() {
     setPublishing(true);
     window.setTimeout(() => {
       const attempts = state.missions.m05?.attempts ?? 0;
-      const result = simulateInstagram(choices, LUCA_PIZZA, LUCA_PROFILE.kpis.igFollowers, attempts);
+      const result = simulateInstagram(choices, NAMFRI, NAMFRI_PROFILE.kpis.igFollowers, attempts);
       const outcome = completeMission('m05', result.score, { orders: result.orders, reach: result.reach });
       setRes({ result, outcome });
       setPublishing(false);
@@ -34,7 +34,7 @@ export default function M05Instagram() {
   if (res) {
     const r = res.result;
     const breakdown: Breakdown[] = [
-      { label: 'Pedidos vs. la mejor combinación posible', points: r.score, max: 100, note: 'Las métricas de vanidad (likes, alcance) no puntúan: el objetivo de Luca son pedidos.' },
+      { label: 'Pedidos vs. la mejor combinación posible', points: r.score, max: 100, note: 'Las métricas de vanidad (likes, alcance) no puntúan: el objetivo de Ñamfri son pedidos.' },
     ];
     return (
       <MissionShell id="m05" steps={STEPS} step={1}>
@@ -48,7 +48,7 @@ export default function M05Instagram() {
   return (
     <MissionShell id="m05" steps={STEPS} step={0}>
       <p className="mb-5 text-ink-300">
-        Armá una publicación para la cuenta de Luca ({LUCA_PROFILE.kpis.igFollowers.toLocaleString('es-CL')} seguidores). El objetivo es <strong className="text-ink-100">generar pedidos</strong>. Los resultados dependen de cada decisión y de cómo se combinan entre sí.
+        Armá una publicación para la cuenta de Ñamfri ({NAMFRI_PROFILE.kpis.igFollowers.toLocaleString('es-CL')} seguidores). El objetivo es <strong className="text-ink-100">generar pedidos</strong>. Los resultados dependen de cada decisión y de cómo se combinan entre sí.
       </p>
       <IgBuilder choices={choices} onChange={setChoices} />
       <div className="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] z-20 mt-5 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-ink-900/95 p-3 backdrop-blur lg:bottom-4">

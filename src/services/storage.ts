@@ -1,5 +1,5 @@
 import type { ProgressState } from '../types';
-import { LUCA_PIZZA } from '../data/business';
+import { NAMFRI } from '../data/business';
 
 const KEY = 'marketing-lab:v1';
 
@@ -13,7 +13,7 @@ export const initialProgress = (): ProgressState => ({
   experimentsRun: 0,
   coachMessages: 0,
   customBusinesses: [],
-  activeBusinessId: LUCA_PIZZA.id,
+  activeBusinessId: NAMFRI.id,
   onboarded: false,
 });
 
