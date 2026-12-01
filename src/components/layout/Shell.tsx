@@ -88,6 +88,9 @@ export function Shell({ children }: { children: ReactNode }) {
 
       <main className="px-4 pb-28 pt-6 sm:px-6 lg:ml-64 lg:px-10 lg:pb-16 lg:pt-[calc(2.5rem+env(safe-area-inset-top))]">
         <div className="mx-auto max-w-6xl">{children}</div>
+        <footer className="mx-auto mt-16 max-w-6xl border-t border-white/[0.06] pt-6 text-center text-xs text-ink-500">
+          © 2026 Emiliano Santo Tomás
+        </footer>
       </main>
 
       {/* Bottom nav móvil */}
