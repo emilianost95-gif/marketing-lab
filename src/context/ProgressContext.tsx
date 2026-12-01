@@ -3,7 +3,7 @@ import type { Business, MissionId, ProgressState } from '../types';
 import { storage, initialProgress } from '../services/storage';
 import { BADGES, MISSIONS, levelFor } from '../data/progression';
 import { LESSON_XP } from '../data/lessons';
-import { LUCA_PIZZA } from '../data/business';
+import { NAMFRI } from '../data/business';
 import { todayKey } from '../utils/format';
 
 export interface Toast {
@@ -211,7 +211,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setState((s) => ({
       ...s,
       customBusinesses: s.customBusinesses.filter((b) => b.id !== id),
-      activeBusinessId: s.activeBusinessId === id ? LUCA_PIZZA.id : s.activeBusinessId,
+      activeBusinessId: s.activeBusinessId === id ? NAMFRI.id : s.activeBusinessId,
     }));
   }, []);
 
@@ -221,8 +221,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const dismissToast = useCallback((id: number) => setToasts((p) => p.filter((t) => t.id !== id)), []);
 
   const api = useMemo<ProgressApi>(() => {
-    const businesses = [LUCA_PIZZA, ...state.customBusinesses];
-    const business = businesses.find((b) => b.id === state.activeBusinessId) ?? LUCA_PIZZA;
+    const businesses = [NAMFRI, ...state.customBusinesses];
+    const business = businesses.find((b) => b.id === state.activeBusinessId) ?? NAMFRI;
     const missionsDone = MISSIONS.filter((m) => state.missions[m.id]).length;
     const lessonsDone = Object.keys(state.lessons).length;
     return {

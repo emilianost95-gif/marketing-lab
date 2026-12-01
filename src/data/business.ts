@@ -1,24 +1,24 @@
 import type { Business } from '../types';
 
 /**
- * LUCA PIZZA — caso ficticio pero coherente.
+ * ÑAMFRI BURGERS — caso ficticio pero coherente.
  * Todos los números cierran entre sí: pedidos × ticket = ventas, etc.
  */
-export const LUCA_PIZZA: Business = {
-  id: 'luca-pizza',
-  name: 'Luca Pizza',
-  industry: 'Gastronomía — pizzería urbana',
-  product: 'Pizzas de masa madre fermentada 48 h, horneadas en horno de piedra',
+export const NAMFRI: Business = {
+  id: 'namfri-burgers',
+  name: 'Ñamfri Burgers',
+  industry: 'Gastronomía — hamburguesería urbana',
+  product: 'Smash burgers de vacuno molido cada mañana, en pan brioche horneado en casa',
   avgTicket: 14_900,
   audience: 'Estudiantes, jóvenes trabajadores y familias del sector centro',
-  competitors: 'Pizzerías de barrio, cadenas (Domino’s, Papa John’s) y dark kitchens en apps',
+  competitors: 'Hamburgueserías de barrio, cadenas (McDonald’s, Burger King) y dark kitchens en apps',
   socials: 'Instagram (8.400 seguidores) · TikTok (2.100 seguidores)',
   budget: 300_000,
   grossMargin: 0.42,
 };
 
-export const LUCA_PROFILE = {
-  tagline: 'Masa madre. Horno de piedra. En tu puerta en 35 minutos.',
+export const NAMFRI_PROFILE = {
+  tagline: 'Carne molida hoy. Pan brioche propio. En tu puerta en 35 minutos.',
   city: 'Sector centro, ciudad mediana del sur de Chile',
   founded: 2022,
   model: 'Delivery propio (radio 4 km) + retiro en local',
@@ -32,11 +32,11 @@ export const LUCA_PROFILE = {
   problem:
     'Mucha gente conoce la marca, pero pocos terminan comprando. El perfil crece, los pedidos directos no.',
   menu: [
-    { name: 'Margherita', price: 10_990, share: 0.22 },
-    { name: 'Pepperoni', price: 12_990, share: 0.28 },
-    { name: 'Luca (burrata + prosciutto)', price: 15_990, share: 0.14 },
-    { name: 'Familiar 4 sabores', price: 18_990, share: 0.24 },
-    { name: 'Vegana de temporada', price: 12_490, share: 0.12 },
+    { name: 'Clásica Smash', price: 8_990, share: 0.22 },
+    { name: 'Doble Cheddar', price: 10_990, share: 0.28 },
+    { name: 'La Ñamfri (doble smash + tocino + salsa de la casa)', price: 12_990, share: 0.14 },
+    { name: 'Combo Familiar (3 burgers + papas grandes)', price: 21_990, share: 0.24 },
+    { name: 'Veggie de garbanzo y champiñón', price: 9_490, share: 0.12 },
   ],
   kpis: {
     monthlyOrders: 640,
@@ -51,7 +51,7 @@ export const LUCA_PROFILE = {
     googleReviews: 312,
   },
   strengths: [
-    'Producto claramente superior: masa madre 48 h y horno de piedra',
+    'Producto claramente superior: carne molida en el día, smash a la plancha y pan brioche propio',
     'Buenas reseñas (4,6 en Google, 312 opiniones)',
     'Delivery propio: controla tiempos y evita el 28% de comisión de las apps',
   ],

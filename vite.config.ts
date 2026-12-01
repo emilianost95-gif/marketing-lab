@@ -19,7 +19,7 @@ export default defineConfig({
       manifest: {
         name: 'Marketing Lab',
         short_name: 'Marketing Lab',
-        description: 'Aprendé marketing digital tomando decisiones sobre Luca Pizza.',
+        description: 'Aprendé marketing digital tomando decisiones sobre Ñamfri Burgers.',
         lang: 'es',
         start_url: './',
         scope: './',

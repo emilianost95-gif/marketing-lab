@@ -15,7 +15,7 @@ const STEPS = ['Perfiles', 'Tu persona', 'Prioridad', 'Justificación', 'Evaluac
 const CRITERIA = [
   { id: 'ticket', label: 'Gasta más por pedido' },
   { id: 'frequency', label: 'Compra más seguido' },
-  { id: 'fit', label: 'Valora lo que Luca hace distinto (calidad, rapidez)' },
+  { id: 'fit', label: 'Valora lo que Ñamfri hace distinto (calidad, rapidez)' },
   { id: 'reach', label: 'Es fácil de alcanzar en redes' },
   { id: 'size', label: 'Es el grupo más grande' },
   { id: 'price', label: 'Responde bien a promociones' },
@@ -36,15 +36,15 @@ const CONSEQUENCES: Record<string, { gain: string; lose: string; implies: string
     value: 22,
   },
   carlos: {
-    gain: 'El ticket más alto y compras predecibles de fin de semana. Valora exactamente lo que Luca hace bien.',
+    gain: 'El ticket más alto y compras predecibles de fin de semana. Valora exactamente lo que Ñamfri hace bien.',
     lose: 'Interactúa poco en redes: el crecimiento orgánico es más lento y dependés más de anuncios y de WhatsApp.',
-    implies: ['Mensaje "hoy no cocines"', 'Familiar + bebida el viernes', 'WhatsApp rápido con pedido precargado'],
+    implies: ['Mensaje "hoy no cocines"', 'Combo Familiar + bebida el viernes', 'WhatsApp rápido con pedido precargado'],
     value: 30,
   },
   sofia: {
-    gain: 'Encaje perfecto con la masa madre: paga por calidad sin pedir descuento y deja buenas reseñas.',
+    gain: 'Encaje perfecto con la carne molida en el día: paga por calidad sin pedir descuento y deja buenas reseñas.',
     lose: 'Es el segmento más chico y compra con menos frecuencia: el techo de crecimiento es menor.',
-    implies: ['Contenido de proceso (48 h de fermentación)', 'Google y reseñas como canal', 'Sabores de temporada / edición limitada'],
+    implies: ['Contenido de proceso (carne molida cada mañana)', 'Google y reseñas como canal', 'Burgers de edición limitada'],
     value: 27,
   },
 };
@@ -131,7 +131,7 @@ export default function M02Persona() {
     <MissionShell id="m02" steps={STEPS} step={step}>
       {step === 0 && (
         <div className="space-y-4 animate-rise">
-          <p className="text-ink-300">Estos son tres perfiles reales de clientes de Luca, armados con datos de pedidos. Estudialos: vas a tener que elegir a quién hablarle primero.</p>
+          <p className="text-ink-300">Estos son tres perfiles reales de clientes de Ñamfri, armados con datos de pedidos. Estudialos: vas a tener que elegir a quién hablarle primero.</p>
           <div className="grid gap-3 md:grid-cols-3">
             {PERSONAS.map((p) => (
               <Card key={p.id} className="p-5">
@@ -156,7 +156,7 @@ export default function M02Persona() {
       {step === 1 && (
         <Card className="p-5 sm:p-6 animate-rise">
           <p className="font-display text-xl font-semibold">Creá un buyer persona</p>
-          <p className="mt-1 text-sm text-ink-400">Puede ser un cuarto segmento que imagines para Luca (p.ej. oficinas, adolescentes, parejas). Lo más valioso es la motivación y la frustración.</p>
+          <p className="mt-1 text-sm text-ink-400">Puede ser un cuarto segmento que imagines para Ñamfri (p.ej. oficinas, adolescentes, parejas). Lo más valioso es la motivación y la frustración.</p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <Field label="Nombre"><input className="input" value={custom.name} onChange={(e) => setCustom({ ...custom, name: e.target.value })} placeholder="Ej: Diego" /></Field>
             <Field label="Edad"><input className="input" value={custom.age} onChange={(e) => setCustom({ ...custom, age: e.target.value })} placeholder="Ej: 41" inputMode="numeric" /></Field>

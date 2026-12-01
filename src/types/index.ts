@@ -2,7 +2,7 @@
 // Tipos de dominio de Marketing Lab
 // ─────────────────────────────────────────────────────────────
 
-/** Negocio sobre el que se trabaja: Luca Pizza o uno creado por el usuario. */
+/** Negocio sobre el que se trabaja: Ñamfri Burgers o uno creado por el usuario. */
 export interface Business {
   id: string;
   name: string;

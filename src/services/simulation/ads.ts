@@ -38,9 +38,9 @@ export const AD_OBJECTIVES: AdChoice[] = [
 ];
 
 export const AD_CREATIVES: AdChoice[] = [
-  { id: 'reel', label: 'Reel del horno', detail: 'Video 9 s, queso estirándose', ctr: 1.35, conv: 1.0, why: 'el video de producto frena el scroll', worksIf: 'se ve el producto en el primer segundo', risk: 'requiere buena producción' },
+  { id: 'reel', label: 'Reel de la plancha', detail: 'Video 9 s, cheddar derritiéndose', ctr: 1.35, conv: 1.0, why: 'el video de producto frena el scroll', worksIf: 'se ve el producto en el primer segundo', risk: 'requiere buena producción' },
   { id: 'photo', label: 'Foto de producto', detail: 'Imagen estática', ctr: 1.0, conv: 1.0, why: 'simple y rápida de producir', worksIf: 'la foto es excelente', risk: 'se pierde entre miles de fotos de comida' },
-  { id: 'offer', label: 'Placa con oferta', detail: '"Familiar + bebida 1,5 L — $18.990"', ctr: 1.1, conv: 1.2, why: 'deja claro qué obtenés y cuánto cuesta', worksIf: 'la oferta es atractiva', risk: 'puede verse como aviso genérico' },
+  { id: 'offer', label: 'Placa con oferta', detail: '"Combo Familiar + bebida 1,5 L — $21.990"', ctr: 1.1, conv: 1.2, why: 'deja claro qué obtenés y cuánto cuesta', worksIf: 'la oferta es atractiva', risk: 'puede verse como aviso genérico' },
   { id: 'ugc', label: 'Reseña de cliente (UGC)', detail: 'Clienta real comiendo y opinando', ctr: 1.2, conv: 1.15, why: 'la prueba social reduce la desconfianza', worksIf: 'se ve auténtico, no actuado', risk: 'hay que conseguir y autorizar el contenido' },
 ];
 

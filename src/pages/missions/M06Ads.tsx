@@ -9,7 +9,7 @@ import { Card } from '../../components/ui/Primitives';
 import { useProgress, type CompletionOutcome } from '../../context/ProgressContext';
 import { useDraft } from '../../hooks/useDraft';
 import { AD_CREATIVES, AD_DESTINATIONS, AD_OBJECTIVES, AD_PLACEMENTS, simulateAds, type AdConfig, type AdResult } from '../../services/simulation/ads';
-import { LUCA_PIZZA } from '../../data/business';
+import { NAMFRI } from '../../data/business';
 import { clp, dec } from '../../utils/format';
 
 const STEPS = ['Configurar campaña', 'Resultados'];
@@ -27,7 +27,7 @@ export default function M06Ads() {
   const run = () => {
     setRunning(true);
     window.setTimeout(() => {
-      const result = simulateAds(cfg, LUCA_PIZZA, state.missions.m06?.attempts ?? 0);
+      const result = simulateAds(cfg, NAMFRI, state.missions.m06?.attempts ?? 0);
       const outcome = completeMission('m06', result.score, { roas: result.total.roas, orders: result.total.orders });
       setRes({ result, outcome });
       setRunning(false);
@@ -37,7 +37,7 @@ export default function M06Ads() {
 
   if (res) {
     const r = res.result;
-    const breakdown: Breakdown[] = [{ label: 'ROAS logrado (máximo con ~6x)', points: r.score, max: 100, note: `ROAS ${dec(r.total.roas, 2)}x · equilibrio ${dec(r.breakEvenRoas, 1)}x con margen del ${Math.round(LUCA_PIZZA.grossMargin * 100)}%.` }];
+    const breakdown: Breakdown[] = [{ label: 'ROAS logrado (máximo con ~6x)', points: r.score, max: 100, note: `ROAS ${dec(r.total.roas, 2)}x · equilibrio ${dec(r.breakEvenRoas, 1)}x con margen del ${Math.round(NAMFRI.grossMargin * 100)}%.` }];
     const picks = [
       AD_OBJECTIVES.find((x) => x.id === cfg.objective),
       AD_CREATIVES.find((x) => x.id === cfg.creative),
@@ -62,7 +62,7 @@ export default function M06Ads() {
   return (
     <MissionShell id="m06" steps={STEPS} step={0}>
       <p className="mb-5 text-ink-300">
-        Tenés <strong className="text-ink-100">{clp(BUDGET)}</strong> para una campaña de Meta Ads de 7 días. Decidí a quién mostrarle, qué, dónde y hacia dónde llevar el clic. Recordá: Luca tiene un margen de {Math.round(LUCA_PIZZA.grossMargin * 100)}%, así que necesita un ROAS de ~{dec(1 / LUCA_PIZZA.grossMargin, 1)}x solo para no perder plata en la primera compra.
+        Tenés <strong className="text-ink-100">{clp(BUDGET)}</strong> para una campaña de Meta Ads de 7 días. Decidí a quién mostrarle, qué, dónde y hacia dónde llevar el clic. Recordá: Ñamfri tiene un margen de {Math.round(NAMFRI.grossMargin * 100)}%, así que necesita un ROAS de ~{dec(1 / NAMFRI.grossMargin, 1)}x solo para no perder plata en la primera compra.
       </p>
       <AdsBuilder cfg={cfg} onChange={setCfg} budget={BUDGET} />
       <div className="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] z-20 mt-5 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-ink-900/95 p-3 backdrop-blur lg:bottom-4">

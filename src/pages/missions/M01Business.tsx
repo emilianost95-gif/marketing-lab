@@ -41,8 +41,8 @@ export default function M01Business() {
             <p className="label mb-1">Diagnóstico</p>
             <p className="text-sm leading-relaxed text-ink-300">
               {result.score >= 80
-                ? 'Leíste bien el caso: Luca no tiene un problema de visibilidad sino de conversión. Tiene un producto diferenciado y el objetivo correcto es convertir el interés en pedidos directos.'
-                : 'Hay piezas del diagnóstico que conviene revisar. La pista más importante del caso: mucha gente conoce Luca, pero pocos compran. Eso apunta a conversión, no a alcance.'}
+                ? 'Leíste bien el caso: Ñamfri no tiene un problema de visibilidad sino de conversión. Tiene un producto diferenciado y el objetivo correcto es convertir el interés en pedidos directos.'
+                : 'Hay piezas del diagnóstico que conviene revisar. La pista más importante del caso: mucha gente conoce Ñamfri, pero pocos compran. Eso apunta a conversión, no a alcance.'}
             </p>
           </Card>
           <div className="space-y-3">

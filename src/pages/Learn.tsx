@@ -20,7 +20,7 @@ export default function Learn() {
       <PageHeader
         eyebrow="Currículum"
         title="Aprender"
-        description="16 conceptos, cada uno con explicación breve, un ejemplo aplicado a Luca Pizza y una decisión para practicar. Cinco minutos cada uno."
+        description="16 conceptos, cada uno con explicación breve, un ejemplo aplicado a Ñamfri Burgers y una decisión para practicar. Cinco minutos cada uno."
       />
       <Card className="mb-8 p-5">
         <div className="flex items-center justify-between">

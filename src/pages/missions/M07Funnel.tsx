@@ -10,7 +10,7 @@ import { Card, Pill } from '../../components/ui/Primitives';
 import { useProgress, type CompletionOutcome } from '../../context/ProgressContext';
 import type { DecisionOption } from '../../types';
 import { clp, num } from '../../utils/format';
-import { LUCA_PIZZA } from '../../data/business';
+import { NAMFRI } from '../../data/business';
 
 const STEPS = ['Encontrar la fuga', 'Diagnóstico', 'Solución', 'Evaluación'];
 
@@ -47,7 +47,7 @@ const FIXES: { id: string; label: string; effect: Record<string, number>; cost: 
   { id: 'menu-link', label: 'Carta con precios y link de pedido fijado en el chat y la bio', effect: { 'contacts->orders': 1.35, 'clicks->contacts': 1.1 }, cost: 'Bajo' },
   { id: 'more-ads', label: 'Duplicar la inversión en anuncios', effect: { visits: 2 }, cost: 'CLP 300.000 extra' },
   { id: 'discount', label: 'Descuento del 20% a quien escriba', effect: { 'contacts->orders': 1.25 }, cost: '20% del margen en cada pedido' },
-  { id: 'loyalty', label: 'Sello digital: 6ª pizza gratis', effect: { 'orders->repeat': 1.35 }, cost: 'Bajo' },
+  { id: 'loyalty', label: 'Sello digital: 6ª burger gratis', effect: { 'orders->repeat': 1.35 }, cost: 'Bajo' },
 ];
 
 export default function M07Funnel() {
@@ -106,7 +106,7 @@ export default function M07Funnel() {
             <p className="text-sm leading-relaxed text-ink-300">
               No se mira dónde se pierde <em>más gente</em>, sino qué tasa está <em>más lejos de lo esperable</em>. De 150 personas que ya escribieron —intención máxima— solo 20 compran (13% contra ~50% esperable). Arreglar eso con {num(150)} contactos vale mucho más que traer {num(10_000)} visitas nuevas a un proceso que pierde 87 de cada 100 interesados reales.
             </p>
-            <p className="mt-3 text-sm text-ink-300">Con tus acciones: <strong className="text-ink-100">{extraOrders >= 0 ? '+' : ''}{extraOrders} pedidos</strong> sobre la misma base ≈ <span className="num text-ink-100">{clp(extraOrders * LUCA_PIZZA.avgTicket)}</span> extra.</p>
+            <p className="mt-3 text-sm text-ink-300">Con tus acciones: <strong className="text-ink-100">{extraOrders >= 0 ? '+' : ''}{extraOrders} pedidos</strong> sobre la misma base ≈ <span className="num text-ink-100">{clp(extraOrders * NAMFRI.avgTicket)}</span> extra.</p>
           </Card>
         </MissionComplete>
       </MissionShell>
@@ -118,7 +118,7 @@ export default function M07Funnel() {
       {step === 0 && (
         <div className="grid gap-5 lg:grid-cols-[1fr_320px] animate-rise">
           <Card className="p-5 sm:p-6">
-            <p className="label">Embudo de Luca · último mes (campañas en redes)</p>
+            <p className="label">Embudo de Ñamfri · último mes (campañas en redes)</p>
             <p className="mt-2 font-display text-xl font-semibold">¿Dónde investigarías primero?</p>
             <p className="mt-1 text-sm text-ink-400">Tocá la transición entre dos etapas que te parece el problema principal.</p>
             <div className="mt-5">

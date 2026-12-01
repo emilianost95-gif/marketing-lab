@@ -6,7 +6,7 @@ export default function Analytics() {
   return (
     <div>
       <PageHeader
-        eyebrow="Datos · Luca Pizza"
+        eyebrow="Datos · Ñamfri Burgers"
         title="Analytics"
         description="Ventas, pedidos, conversión, CAC, CPA y ROAS de los últimos 90 días, con comparación contra el período anterior. Pasá el cursor (o el dedo) sobre los gráficos para ver el detalle."
         actions={<ButtonLink to="/misiones/m09" variant="secondary">Interpretarlos en la Misión 09</ButtonLink>}

@@ -21,13 +21,13 @@ export interface DayData {
 const WEEKDAY_ORDERS = [26, 0, 14, 16, 18, 34, 36];
 
 /**
- * Genera 180 días de datos coherentes (se muestran los últimos 90; los anteriores sirven de comparación) para Luca Pizza.
+ * Genera 180 días de datos coherentes (se muestran los últimos 90; los anteriores sirven de comparación) para Ñamfri Burgers.
  * Historia oculta que el usuario debe descubrir en la Misión 09:
  *  - Días 1–44: línea base.
  *  - Días 45–64: promo "2x1 martes y miércoles" → más pedidos y clientes nuevos, pero el ticket cae.
  *  - Días 65–90: se ordena WhatsApp (respuestas rápidas + carta con precios) → sube conversión y recompra sin más gasto.
  */
-export function generateLucaAnalytics(endDate = new Date()): DayData[] {
+export function generateNamfriAnalytics(endDate = new Date()): DayData[] {
   const rand = mulberry32(20260922);
   const days: DayData[] = [];
   const end = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate());

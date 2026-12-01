@@ -1,20 +1,20 @@
-import { ArrowRight, BarChart3, BookOpen, Bot, FlaskConical, Flame, Pizza, Target, Trophy } from 'lucide-react';
+import { ArrowRight, BarChart3, BookOpen, Bot, FlaskConical, Flame, Sandwich, Target, Trophy } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useProgress } from '../context/ProgressContext';
 import { useCoach } from '../context/CoachContext';
 import { BADGES, LEVELS, MISSIONS } from '../data/progression';
-import { LUCA_PROFILE } from '../data/business';
+import { NAMFRI, NAMFRI_PROFILE } from '../data/business';
 import { LESSONS } from '../data/lessons';
 import { Card, Pill, ProgressBar, SectionTitle } from '../components/ui/Primitives';
 import { ButtonLink } from '../components/ui/Button';
-import { PizzaGlyph } from '../components/layout/Brand';
+import { BurgerGlyph } from '../components/layout/Brand';
 import { useCountUp } from '../hooks/useCountUp';
 import { clp, cx, num, pct } from '../utils/format';
 
 const TILES = [
   { to: '/aprender', label: 'Aprender', desc: '16 conceptos con ejercicio', icon: BookOpen },
   { to: '/experimentos', label: 'Experimentos', desc: 'Simuladores libres', icon: FlaskConical },
-  { to: '/luca-pizza', label: 'Luca Pizza', desc: 'Ficha del negocio', icon: Pizza },
+  { to: '/namfri', label: 'Ñamfri Burgers', desc: 'Ficha del negocio', icon: Sandwich },
   { to: '/analytics', label: 'Analytics', desc: '90 días de datos', icon: BarChart3 },
   { to: '/misiones', label: 'Misiones', desc: '10 casos prácticos', icon: Target },
   { to: '/logros', label: 'Logros', desc: 'Insignias y niveles', icon: Trophy },
@@ -35,10 +35,10 @@ export default function Dashboard() {
       <div className="animate-rise">
         <p className="label text-ember-400">Marketing Lab</p>
         <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-          {state.xp === 0 ? 'Tu primer día a cargo del marketing de Luca Pizza.' : 'Seguí donde lo dejaste.'}
+          {state.xp === 0 ? 'Tu primer día a cargo del marketing de Ñamfri Burgers.' : 'Seguí donde lo dejaste.'}
         </h1>
         <p className="mt-2 max-w-2xl text-ink-300">
-          Aprendé marketing tomando decisiones reales y viendo sus consecuencias en números. {business.id !== 'luca-pizza' && <>Negocio activo en el laboratorio: <strong className="text-ink-100">{business.name}</strong>.</>}
+          Aprendé marketing tomando decisiones reales y viendo sus consecuencias en números. {business.id !== NAMFRI.id && <>Negocio activo en el laboratorio: <strong className="text-ink-100">{business.name}</strong>.</>}
         </p>
       </div>
 
@@ -117,20 +117,20 @@ export default function Dashboard() {
       </section>
 
       <div className="grid gap-4 lg:grid-cols-5">
-        {/* Luca snapshot */}
+        {/* Ñamfri snapshot */}
         <Card className="overflow-hidden p-5 lg:col-span-3">
-          <PizzaGlyph className="pointer-events-none absolute -right-12 -top-12 size-48 opacity-40" active={Math.max(1, missionsDone)} slices={10} />
+          <BurgerGlyph className="pointer-events-none absolute -right-12 -top-12 size-48 opacity-40" active={Math.max(1, missionsDone)} layers={10} />
           <div className="relative">
             <p className="label">Caso activo</p>
-            <p className="mt-1 font-display text-xl font-semibold">Luca Pizza</p>
-            <p className="mt-1 max-w-md text-sm text-ink-400">{LUCA_PROFILE.problem}</p>
+            <p className="mt-1 font-display text-xl font-semibold">Ñamfri Burgers</p>
+            <p className="mt-1 max-w-md text-sm text-ink-400">{NAMFRI_PROFILE.problem}</p>
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <MiniStat label="Pedidos/mes" value={num(LUCA_PROFILE.kpis.monthlyOrders)} />
-              <MiniStat label="Ventas/mes" value={clp(LUCA_PROFILE.kpis.monthlySales)} />
-              <MiniStat label="Recompra" value={pct(LUCA_PROFILE.kpis.repeatRate, 0)} />
-              <MiniStat label="Resp. WhatsApp" value={`${LUCA_PROFILE.kpis.whatsappResponseMin} min`} warn />
+              <MiniStat label="Pedidos/mes" value={num(NAMFRI_PROFILE.kpis.monthlyOrders)} />
+              <MiniStat label="Ventas/mes" value={clp(NAMFRI_PROFILE.kpis.monthlySales)} />
+              <MiniStat label="Recompra" value={pct(NAMFRI_PROFILE.kpis.repeatRate, 0)} />
+              <MiniStat label="Resp. WhatsApp" value={`${NAMFRI_PROFILE.kpis.whatsappResponseMin} min`} warn />
             </div>
-            <Link to="/luca-pizza" className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-ember-400 hover:text-ember-300">Ver ficha completa <ArrowRight className="size-4" /></Link>
+            <Link to="/namfri" className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-ember-400 hover:text-ember-300">Ver ficha completa <ArrowRight className="size-4" /></Link>
           </div>
         </Card>
 

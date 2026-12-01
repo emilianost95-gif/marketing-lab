@@ -22,28 +22,28 @@ export const IG_OPTIONS: Record<IgField, { title: string; hint: string; options:
   concept: {
     title: 'Imagen / concepto', hint: 'Lo primero que se ve en el feed',
     options: [
-      { id: 'reel-horno', label: 'Reel: pizza saliendo del horno de piedra', detail: 'Video 9 s, queso estirándose', reach: 1.6, engage: 1.3, save: 1.1, click: 1.15, convert: 1.1, why: 'el video de comida en movimiento es el formato que más distribuye el algoritmo', worksIf: 'los primeros 2 segundos muestran el producto', risk: 'producirlo bien toma tiempo; un video oscuro rinde peor que una buena foto' },
-      { id: 'foto', label: 'Foto cenital de la pizza', detail: 'Luz natural, fondo de madera', reach: 0.9, engage: 1.0, save: 1.0, click: 1.0, convert: 1.0, why: 'es simple, rápido y muestra el producto', worksIf: 'la foto es realmente apetitosa', risk: 'alcance limitado: las fotos estáticas distribuyen menos que los reels' },
+      { id: 'reel-plancha', label: 'Reel: smash chisporroteando en la plancha', detail: 'Video 9 s, cheddar derritiéndose', reach: 1.6, engage: 1.3, save: 1.1, click: 1.15, convert: 1.1, why: 'el video de comida en movimiento es el formato que más distribuye el algoritmo', worksIf: 'los primeros 2 segundos muestran el producto', risk: 'producirlo bien toma tiempo; un video oscuro rinde peor que una buena foto' },
+      { id: 'foto', label: 'Foto de la burger cortada al medio', detail: 'Luz natural, fondo de madera', reach: 0.9, engage: 1.0, save: 1.0, click: 1.0, convert: 1.0, why: 'es simple, rápido y muestra el producto', worksIf: 'la foto es realmente apetitosa', risk: 'alcance limitado: las fotos estáticas distribuyen menos que los reels' },
       { id: 'meme', label: 'Meme / tendencia con humor', detail: 'Audio viral + texto', reach: 1.8, engage: 1.6, save: 0.6, click: 0.55, convert: 0.6, why: 'el humor se comparte mucho', worksIf: 'el objetivo es alcance o nuevos seguidores', risk: 'mucha gente lo ve, pocos piensan en comprar: el producto queda en segundo plano' },
-      { id: 'backstage', label: 'Detrás de escena: masa madre 48 h', detail: 'El equipo amasando', reach: 1.2, engage: 1.2, save: 1.45, click: 0.95, convert: 1.05, why: 'demuestra el diferencial (proceso artesanal) en vez de afirmarlo', worksIf: 'se conecta con la propuesta de valor', risk: 'puede ser lento si no tiene un gancho fuerte' },
+      { id: 'backstage', label: 'Detrás de escena: moliendo la carne a las 8 AM', detail: 'El equipo preparando el día', reach: 1.2, engage: 1.2, save: 1.45, click: 0.95, convert: 1.05, why: 'demuestra el diferencial (proceso artesanal) en vez de afirmarlo', worksIf: 'se conecta con la propuesta de valor', risk: 'puede ser lento si no tiene un gancho fuerte' },
       { id: 'placa', label: 'Placa gráfica con promo y precio', detail: 'Texto grande, colores de marca', reach: 0.75, engage: 0.7, save: 0.8, click: 1.35, convert: 1.3, why: 'la información de compra está clarísima', worksIf: 'la oferta es atractiva de verdad', risk: 'parece un aviso: bajo alcance orgánico y poca interacción' },
     ],
   },
   hook: {
     title: 'Hook', hint: 'La primera línea / los primeros 2 segundos',
     options: [
-      { id: 'question', label: '"¿Otra pizza aburrida este viernes?"', reach: 1.15, engage: 1.2, save: 1.0, click: 1.1, convert: 1.05, why: 'la pregunta genera identificación y contraste', worksIf: 'el contenido muestra por qué la tuya no es aburrida', risk: 'si el resto no cumple la promesa, se siente clickbait' },
+      { id: 'question', label: '"¿Otra burger seca de cadena este viernes?"', reach: 1.15, engage: 1.2, save: 1.0, click: 1.1, convert: 1.05, why: 'la pregunta genera identificación y contraste', worksIf: 'el contenido muestra por qué la tuya no es aburrida', risk: 'si el resto no cumple la promesa, se siente clickbait' },
       { id: 'benefit', label: '"En tu puerta en 35 minutos. Caliente."', reach: 1.0, engage: 1.0, save: 1.0, click: 1.2, convert: 1.2, why: 'va directo al beneficio concreto', worksIf: 'la gente está en modo "quiero comer ya"', risk: 'menos curiosidad: funciona mejor en el momento de decisión' },
-      { id: 'brand', label: '"Luca Pizza presenta..."', reach: 0.75, engage: 0.8, save: 0.9, click: 0.85, convert: 0.9, why: 'refuerza el nombre de la marca', worksIf: 'la marca ya fuera muy deseada', risk: 'habla de vos, no de la persona: la gente sigue scrolleando' },
-      { id: 'secret', label: '"El secreto de nuestra masa (48 horas)"', reach: 1.1, engage: 1.15, save: 1.35, click: 1.0, convert: 1.0, why: 'la curiosidad retiene y el "secreto" se guarda', worksIf: 'se acompaña de contenido de proceso', risk: 'atrae curiosos más que compradores inmediatos' },
+      { id: 'brand', label: '"Ñamfri Burgers presenta..."', reach: 0.75, engage: 0.8, save: 0.9, click: 0.85, convert: 0.9, why: 'refuerza el nombre de la marca', worksIf: 'la marca ya fuera muy deseada', risk: 'habla de vos, no de la persona: la gente sigue scrolleando' },
+      { id: 'secret', label: '"El secreto de nuestra smash (molida hoy)"', reach: 1.1, engage: 1.15, save: 1.35, click: 1.0, convert: 1.0, why: 'la curiosidad retiene y el "secreto" se guarda', worksIf: 'se acompaña de contenido de proceso', risk: 'atrae curiosos más que compradores inmediatos' },
     ],
   },
   text: {
     title: 'Texto (caption)', hint: 'Lo que explica y convence',
     options: [
-      { id: 'specific', label: 'Beneficio + prueba + precio', detail: '"Masa madre 48 h, horno de piedra. Familiar $18.990, 35 min."', reach: 1.0, engage: 1.0, save: 1.1, click: 1.25, convert: 1.3, why: 'responde las preguntas de compra antes de que aparezcan', worksIf: 'es breve y escaneable', risk: 'menos "personalidad" que un texto emocional' },
-      { id: 'story', label: 'Historia breve del pizzaiolo', detail: 'Emocional, sin precio', reach: 1.05, engage: 1.25, save: 1.2, click: 0.95, convert: 0.9, why: 'construye marca y conexión', worksIf: 'se combina con otros posts más comerciales', risk: 'la gente se emociona pero no sabe cuánto sale ni cómo pedir' },
-      { id: 'generic', label: '"La mejor pizza de la ciudad 🍕🔥"', reach: 0.95, engage: 0.9, save: 0.8, click: 0.85, convert: 0.85, why: 'es corto y entusiasta', worksIf: 'nunca como texto principal', risk: 'cualquier pizzería dice lo mismo: no diferencia' },
+      { id: 'specific', label: 'Beneficio + prueba + precio', detail: '"Carne molida hoy, pan brioche propio. Combo Familiar $21.990, 35 min."', reach: 1.0, engage: 1.0, save: 1.1, click: 1.25, convert: 1.3, why: 'responde las preguntas de compra antes de que aparezcan', worksIf: 'es breve y escaneable', risk: 'menos "personalidad" que un texto emocional' },
+      { id: 'story', label: 'Historia breve del parrillero', detail: 'Emocional, sin precio', reach: 1.05, engage: 1.25, save: 1.2, click: 0.95, convert: 0.9, why: 'construye marca y conexión', worksIf: 'se combina con otros posts más comerciales', risk: 'la gente se emociona pero no sabe cuánto sale ni cómo pedir' },
+      { id: 'generic', label: '"La mejor burger de la ciudad 🍔🔥"', reach: 0.95, engage: 0.9, save: 0.8, click: 0.85, convert: 0.85, why: 'es corto y entusiasta', worksIf: 'nunca como texto principal', risk: 'cualquier hamburguesería dice lo mismo: no diferencia' },
     ],
   },
   cta: {
@@ -51,7 +51,7 @@ export const IG_OPTIONS: Record<IgField, { title: string; hint: string; options:
     options: [
       { id: 'whatsapp', label: '"Pedí por WhatsApp: link en bio, 1 mensaje y listo"', reach: 1.0, engage: 0.95, save: 1.0, click: 1.5, convert: 1.35, why: 'acción concreta, canal claro y baja fricción', worksIf: 'el link abre WhatsApp con mensaje precargado', risk: 'si WhatsApp responde lento, perdés la venta caliente' },
       { id: 'follow', label: '"Seguinos para más"', reach: 1.05, engage: 1.0, save: 0.9, click: 0.55, convert: 0.6, why: 'buscás crecer la audiencia', worksIf: 'el objetivo del post es crecer seguidores', risk: 'no guía a la compra' },
-      { id: 'comment', label: '"Comentá tu sabor favorito"', reach: 1.2, engage: 1.45, save: 1.0, click: 0.7, convert: 0.75, why: 'los comentarios empujan el alcance', worksIf: 'lo usás como post de engagement', risk: 'conversación sin ventas' },
+      { id: 'comment', label: '"Comentá tu burger favorita"', reach: 1.2, engage: 1.45, save: 1.0, click: 0.7, convert: 0.75, why: 'los comentarios empujan el alcance', worksIf: 'lo usás como post de engagement', risk: 'conversación sin ventas' },
       { id: 'none', label: 'Sin CTA', reach: 1.0, engage: 1.0, save: 1.0, click: 0.45, convert: 0.55, why: 'dejás que el contenido hable', worksIf: 'es contenido puro de marca', risk: 'la gente no hace lo que no le pedís' },
     ],
   },

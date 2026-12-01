@@ -19,19 +19,19 @@ const EMPTY: VP = { audience: '', problem: '', solution: '', competition: '', di
 const FIELDS: { key: keyof VP; label: string; prefix: string; placeholder: string; ideas: string[] }[] = [
   { key: 'audience', label: 'Público', prefix: 'Para', placeholder: 'familias del centro', ideas: ['familias del sector centro', 'profesionales que trabajan hasta tarde', 'grupos de estudiantes'] },
   { key: 'problem', label: 'Problema / necesidad', prefix: 'que necesitan', placeholder: 'resolver la cena del viernes sin cocinar', ideas: ['resolver la cena sin cocinar ni arriesgarse', 'darse un gusto que valga lo que cuesta', 'una cena para compartir sin gastar de más'] },
-  { key: 'solution', label: 'Solución', prefix: 'Luca Pizza ofrece', placeholder: 'pizza de masa madre en tu puerta en 35 min', ideas: ['pizza de masa madre caliente en tu puerta en 35 minutos', 'pizzas artesanales con pedido en un solo mensaje de WhatsApp'] },
-  { key: 'competition', label: 'Competencia', prefix: 'a diferencia de', placeholder: 'las cadenas y las apps de delivery', ideas: ['las cadenas de masa industrial', 'las apps donde la pizza llega tibia en 60 minutos', 'las pizzerías de barrio'] },
-  { key: 'differentiator', label: 'Diferenciador', prefix: 'porque', placeholder: 'fermentamos 48 h y horneamos en piedra', ideas: ['fermentamos la masa 48 horas y horneamos en piedra, con delivery propio', 'tenemos delivery propio en un radio de 4 km'] },
+  { key: 'solution', label: 'Solución', prefix: 'Ñamfri Burgers ofrece', placeholder: 'smash burgers recién hechas en tu puerta en 35 min', ideas: ['smash burgers recién hechas en tu puerta en 35 minutos', 'burgers caseras con pedido en un solo mensaje de WhatsApp'] },
+  { key: 'competition', label: 'Competencia', prefix: 'a diferencia de', placeholder: 'las cadenas y las apps de delivery', ideas: ['las cadenas de carne congelada', 'las apps donde la burger llega tibia en 60 minutos', 'las hamburgueserías de barrio'] },
+  { key: 'differentiator', label: 'Diferenciador', prefix: 'porque', placeholder: 'molemos la carne cada mañana y horneamos nuestro pan', ideas: ['molemos la carne cada mañana y horneamos nuestro pan brioche, con delivery propio', 'tenemos delivery propio en un radio de 4 km'] },
 ];
 
 const GENERIC = /(mejor|rica|rico|deliciosa|calidad|amor|pasi[oó]n|excelente|incre[ií]ble|única)/i;
-const CONCRETE = /(masa madre|48|horno|piedra|35|min|propio|artesanal|fermenta|4 km|burrata|temporada)/i;
+const CONCRETE = /(smash|molid|brioche|plancha|vacuno|casero|35|min|propio|artesanal|4 km|tocino|cheddar)/i;
 const SEGMENT = /(familia|estudiante|profesional|oficina|pareja|joven|padre|madre|trabajador|vecino)/i;
 const NEED = /(cocinar|cena|tiempo|r[aá]pid|hambre|viernes|gusto|compartir|noche|cansad|resolver)/i;
-const COMPETITOR = /(cadena|app|delivery|pizzer[ií]a|industrial|congelad|domino|papa john)/i;
+const COMPETITOR = /(cadena|app|delivery|hamburgueser[ií]a|industrial|congelad|mcdonald|burger king)/i;
 
 function analyze(vp: VP) {
-  const sentence = `Para ${vp.audience} que necesitan ${vp.problem}, Luca Pizza ofrece ${vp.solution}, a diferencia de ${vp.competition}, porque ${vp.differentiator}.`;
+  const sentence = `Para ${vp.audience} que necesitan ${vp.problem}, Ñamfri Burgers ofrece ${vp.solution}, a diferencia de ${vp.competition}, porque ${vp.differentiator}.`;
   const len = sentence.length;
   const filled = Object.values(vp).every((v) => v.trim().length >= 3);
 
@@ -41,8 +41,8 @@ function analyze(vp: VP) {
   if ((sentence.match(/,/g) ?? []).length <= 6) clarity.score += 5; else clarity.notes.push('Demasiadas comas: hay ideas de más.');
 
   const diff = { score: 0, notes: [] as string[] };
-  if (CONCRETE.test(vp.differentiator)) diff.score += 15; else diff.notes.push('El diferenciador no nombra algo concreto (masa madre, horno, 35 min…).');
-  if (!GENERIC.test(vp.differentiator)) diff.score += 5; else diff.notes.push('Usa palabras que cualquier pizzería puede decir ("mejor", "calidad").');
+  if (CONCRETE.test(vp.differentiator)) diff.score += 15; else diff.notes.push('El diferenciador no nombra algo concreto (carne molida hoy, pan propio, 35 min…).');
+  if (!GENERIC.test(vp.differentiator)) diff.score += 5; else diff.notes.push('Usa palabras que cualquier hamburguesería puede decir ("mejor", "calidad").');
   if (COMPETITOR.test(vp.competition)) diff.score += 5; else diff.notes.push('La competencia es vaga: nombrá contra qué alternativa competís.');
 
   const rel = { score: 0, notes: [] as string[] };
@@ -59,9 +59,9 @@ function analyze(vp: VP) {
 }
 
 const TONES: DecisionOption[] = [
-  { id: 'warm', label: 'Cercano y directo, con humor sutil', detail: '"Hoy no cocinás. Nosotros sí, desde hace 48 horas."', score: 92, why: 'combina confianza con personalidad, sin perder la seriedad del oficio', worksIf: 'se mantiene igual en redes, caja y WhatsApp', risk: 'el humor mal dosificado puede sonar forzado' },
-  { id: 'luxury', label: 'Gourmet y sofisticado', detail: '"Una experiencia gastronómica de fermentación lenta."', score: 55, why: 'refuerza la calidad premium', worksIf: 'el público principal fuera foodie de alto poder adquisitivo', risk: 'aleja a familias y estudiantes: suena caro y distante para un delivery' },
-  { id: 'hype', label: 'Explosivo, lleno de mayúsculas y emojis', detail: '"¡¡¡LA MEJOR PIZZA 🔥🔥🍕 PEDÍ YAAA!!!"', score: 20, why: 'llama la atención', worksIf: 'la marca fuera de comida rápida barata', risk: 'choca con el posicionamiento artesanal y se percibe como spam' },
+  { id: 'warm', label: 'Cercano y directo, con humor sutil', detail: '"Hoy no cocinás. Nosotros sí, desde las 8 de la mañana."', score: 92, why: 'combina confianza con personalidad, sin perder la seriedad del oficio', worksIf: 'se mantiene igual en redes, caja y WhatsApp', risk: 'el humor mal dosificado puede sonar forzado' },
+  { id: 'luxury', label: 'Gourmet y sofisticado', detail: '"Una experiencia gastronómica de autor, a la parrilla."', score: 55, why: 'refuerza la calidad premium', worksIf: 'el público principal fuera foodie de alto poder adquisitivo', risk: 'aleja a familias y estudiantes: suena caro y distante para un delivery' },
+  { id: 'hype', label: 'Explosivo, lleno de mayúsculas y emojis', detail: '"¡¡¡LA MEJOR BURGER 🔥🔥🍔 PEDÍ YAAA!!!"', score: 20, why: 'llama la atención', worksIf: 'la marca fuera de comida rápida barata', risk: 'choca con el posicionamiento artesanal y se percibe como spam' },
 ];
 
 export default function M03ValueProp() {
@@ -98,8 +98,8 @@ export default function M03ValueProp() {
             <p className="label mb-2">Tu propuesta</p>
             <p className="text-[15px] leading-relaxed text-ink-100">"{a.sentence}"</p>
             <p className="label mb-2 mt-5">Versión de referencia (no la única válida)</p>
-            <p className="text-[15px] leading-relaxed text-ink-300">"Para familias del centro que quieren resolver la cena del viernes sin cocinar ni arriesgarse, Luca Pizza ofrece pizza de masa madre caliente en tu puerta en 35 minutos, a diferencia de las cadenas y apps donde llega tibia en una hora, porque fermentamos 48 h, horneamos en piedra y tenemos delivery propio en 4 km."</p>
-            <p className="mt-3 text-xs text-ink-500">Por qué funciona: nombra un segmento y un momento (viernes), promete algo medible (35 min), contrasta con una alternativa concreta y respalda con pruebas (48 h, piedra, delivery propio).</p>
+            <p className="text-[15px] leading-relaxed text-ink-300">"Para familias del centro que quieren resolver la cena del viernes sin cocinar ni arriesgarse, Ñamfri Burgers ofrece smash burgers recién hechas en tu puerta en 35 minutos, a diferencia de las cadenas y apps donde llegan tibias y aplastadas en una hora, porque molemos la carne cada mañana, horneamos nuestro pan brioche y tenemos delivery propio en 4 km."</p>
+            <p className="mt-3 text-xs text-ink-500">Por qué funciona: nombra un segmento y un momento (viernes), promete algo medible (35 min), contrasta con una alternativa concreta y respalda con pruebas (carne molida en el día, pan propio, delivery propio).</p>
           </Card>
         </MissionComplete>
       </MissionShell>
@@ -132,7 +132,7 @@ export default function M03ValueProp() {
               <p className="text-[15px] leading-relaxed">
                 <span className="text-ink-500">Para </span><span className={cx(vp.audience ? 'text-ink-100' : 'text-ink-600')}>{vp.audience || '[público]'}</span>
                 <span className="text-ink-500"> que necesitan </span><span className={cx(vp.problem ? 'text-ink-100' : 'text-ink-600')}>{vp.problem || '[problema]'}</span>
-                <span className="text-ink-500">, Luca Pizza ofrece </span><span className={cx(vp.solution ? 'text-ember-300' : 'text-ink-600')}>{vp.solution || '[solución]'}</span>
+                <span className="text-ink-500">, Ñamfri Burgers ofrece </span><span className={cx(vp.solution ? 'text-ember-300' : 'text-ink-600')}>{vp.solution || '[solución]'}</span>
                 <span className="text-ink-500">, a diferencia de </span><span className={cx(vp.competition ? 'text-ink-100' : 'text-ink-600')}>{vp.competition || '[competencia]'}</span>
                 <span className="text-ink-500">, porque </span><span className={cx(vp.differentiator ? 'text-ink-100' : 'text-ink-600')}>{vp.differentiator || '[diferenciador]'}</span>.
               </p>
@@ -168,7 +168,7 @@ export default function M03ValueProp() {
       {step === 2 && (
         <Card className="p-5 sm:p-6 animate-rise">
           <p className="label">Branding</p>
-          <p className="mt-1 font-display text-xl font-semibold">¿Con qué tono le habla Luca a su cliente?</p>
+          <p className="mt-1 font-display text-xl font-semibold">¿Con qué tono le habla Ñamfri a su cliente?</p>
           <p className="mt-1 text-sm text-ink-400">La propuesta dice qué prometés; el tono dice cómo suena la marca en cada punto de contacto.</p>
           <div className="mt-5 space-y-2.5">
             {TONES.map((t) => <OptionCard key={t.id} disabled={toneRevealed} selected={tone === t.id} onClick={() => setTone(t.id)} title={t.label} detail={t.detail} />)}

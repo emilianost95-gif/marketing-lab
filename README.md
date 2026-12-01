@@ -1,6 +1,6 @@
 # Marketing Lab
 
-Plataforma interactiva para aprender marketing digital **tomando decisiones y viendo sus consecuencias**. El caso principal es **Luca Pizza**, una pizzería ficticia con datos coherentes entre sí.
+Plataforma interactiva para aprender marketing digital **tomando decisiones y viendo sus consecuencias**. El caso principal es **Ñamfri Burgers**, una hamburguesería ficticia con datos coherentes entre sí.
 
 ## Ejecutar
 
@@ -14,7 +14,7 @@ npm run preview  # sirve el build
 ## Qué incluye
 
 - **10 misiones** (diagnóstico, buyer persona, propuesta de valor, copywriting, simulador de Instagram, simulador de Meta Ads, embudo, A/B testing con test estadístico real, analytics, campaña completa).
-- **16 lecciones** con explicación, ejemplo en Luca Pizza, idea clave y ejercicio.
+- **16 lecciones** con explicación, ejemplo en Ñamfri Burgers, idea clave y ejercicio.
 - **Feedback razonado**: cada decisión responde "Elegiste X porque ___. Puede funcionar si ___. Riesgo: ___".
 - **Simuladores deterministas**: mismas decisiones → mismo resultado base (semilla derivada de las elecciones + intento).
 - **Progreso**: XP (solo se suma al superar tu mejor puntaje), 5 niveles, 14 insignias, rachas diarias, todo en `localStorage`.
@@ -27,7 +27,7 @@ npm run preview  # sirve el build
 src/
 ├── components/   ui · layout · charts (SVG propios) · mission · sim · coach
 ├── pages/        páginas + pages/missions (lazy-loaded, 1 chunk por misión)
-├── data/         Luca Pizza, lecciones, misiones, niveles, insignias
+├── data/         Ñamfri Burgers, lecciones, misiones, niveles, insignias
 ├── services/     storage · analytics · simulation/* · coach/*
 ├── context/      ProgressContext (estado global) · CoachContext
 ├── hooks/        useDraft (borradores persistentes), useCountUp, …

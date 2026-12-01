@@ -16,7 +16,7 @@ export default function Missions() {
       <PageHeader
         eyebrow="Campaña de aprendizaje"
         title="Misiones"
-        description="Diez casos prácticos sobre Luca Pizza, en orden de dificultad. Cada decisión se evalúa y se explica: no hay respuestas mágicas, hay tradeoffs."
+        description="Diez casos prácticos sobre Ñamfri Burgers, en orden de dificultad. Cada decisión se evalúa y se explica: no hay respuestas mágicas, hay tradeoffs."
       />
       <Card className="mb-6 p-5">
         <div className="flex flex-wrap items-end justify-between gap-3">

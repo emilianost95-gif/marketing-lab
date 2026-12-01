@@ -74,7 +74,7 @@ export default function M09Analytics() {
     <MissionShell id="m09" steps={STEPS} step={step}>
       {step === 0 && (
         <div className="space-y-5 animate-rise">
-          <p className="text-ink-300">Estos son los datos de Luca de los últimos 90 días. Hubo dos cambios importantes: una promo 2x1 y un reordenamiento de la atención por WhatsApp. Explorá los períodos y los gráficos: vas a tener que explicar qué pasó.</p>
+          <p className="text-ink-300">Estos son los datos de Ñamfri de los últimos 90 días. Hubo dos cambios importantes: una promo 2x1 y un reordenamiento de la atención por WhatsApp. Explorá los períodos y los gráficos: vas a tener que explicar qué pasó.</p>
           <AnalyticsDashboard period={period} onPeriod={setPeriod} />
           <div className="flex justify-end">
             <button onClick={() => { setPeriod('90'); setStep(1); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="rounded-xl bg-ember-500 px-4 py-2.5 text-sm font-semibold text-ink-950 transition hover:bg-ember-400">Ya lo analicé: interpretar</button>
